@@ -1,6 +1,6 @@
 ---
 name: browser-tools
-description: Interactive browser automation via Chrome DevTools Protocol, headless by default. Use when you need to interact with web pages, test frontends, or when user interaction with a visible browser is required.
+description: Browser automation via Chrome DevTools Protocol, headless by default. Use to interact with web pages, test frontends, or have the user act in a visible browser.
 ---
 
 # Browser Tools
