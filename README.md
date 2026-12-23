@@ -36,6 +36,7 @@ its own Chrome instance and profile dir, so several browsers can run at once.
 | Script | Purpose |
 |---|---|
 | `browser-start.js` | Launch Chrome with remote debugging, headless unless `--headed` (`--profile` clones your real profile) |
+| `browser-wait.js` | Wait for an element, text, URL or JS condition |
 | `browser-stop.js` | Close an instance (headless ones also stop after `BROWSER_IDLE_MINUTES` idle, default 30) |
 | `browser-status.js` | List debuggable instances and tabs; `--port N` exits 0 if in use |
 | `browser-nav.js` | Navigate the active tab, or `--new` for a new one |

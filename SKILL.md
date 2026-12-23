@@ -32,6 +32,7 @@ All scripts live in `{baseDir}/scripts/`.
 | `browser-stop.js [--port N]` | Close the instance on `CDP_PORT` (or `--port`). Keeps its profile dir. |
 | `browser-status.js [--port N]` | List debuggable Chrome instances + tabs. With `--port`: exit 0 if running, 1 if free. |
 | `browser-nav.js <url> [--new] [--reload]` | Navigate; `--new` opens a new tab; `--reload` forces a reload after navigating. |
+| `browser-wait.js <selector>` | Wait for a visible element, or `--text <s>`, `--url <substr>`, `--eval <js>`; `--gone` inverts, `--timeout <s>` (default 30). Exit 1 on timeout. |
 | `browser-eval.js '<js>'` | Evaluate one JS expression in the active tab (async context; use an IIFE or comma expression for statements). Nested objects/arrays are JSON-serialised in the output. |
 | `browser-network.js [action] [opts]` | Log requests while acting - see below. |
 | `browser-type.js <sel> <text> [--enter] [--pick-suggestion [sel]] [--delay ms]` | Real keyboard events (waits for selector, clears existing value). Prefer over setting `input.value` via eval - frameworks and autocompletes need real events. Default suggestion selector handles Google Places. |
@@ -113,6 +114,7 @@ Always trigger the action via `--click/--eval/--nav` in the same invocation - cl
 - `--selector` screenshots come back blank for elements that are offscreen, inside a scroll container, or mid-animation. Scroll first, tag the node, let it settle, then shoot:
   `browser-eval.js '(() => { const el = ...; el.scrollIntoView({block:"center"}); el.setAttribute("data-shot","1"); return "ok"; })()'`, `sleep 2`, `browser-screenshot.js --selector '[data-shot="1"]'`. Falling back to a viewport screenshot is often faster than fighting this.
 - Batch multi-step JS into one `browser-eval.js` call (IIFE returning JSON) instead of many round trips.
+- After a navigation or click, use `browser-wait.js` for the state you expect, not `sleep`.
 - For transient state, do not sleep-then-look: use `browser-record.js`, or latch inside the page with a MutationObserver (that dies on navigation - then record instead).
 - For layout/truncation bugs: `browser-emulate.js 760x760`, read computed styles via eval, then `browser-screenshot.js --selector`.
 - Investigate page structure (title, forms, buttons, inputs) with one eval before interacting.
